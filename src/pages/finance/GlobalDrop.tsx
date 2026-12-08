@@ -27,9 +27,12 @@ export function GlobalDrop() {
       e.preventDefault()
       depth = 0
       setOver(false)
-      const files = [...(e.dataTransfer?.files ?? [])].filter((f) => /\.(csv|txt)$/i.test(f.name) || f.type.includes('csv'))
+      const files = [...(e.dataTransfer?.files ?? [])]
       if (!files.length) return
-      add(await Promise.all(files.map(async (f) => ({ id: uid(), name: f.name, text: await readCsvFile(f) }))))
+      const read = await Promise.allSettled(files.map(async (f) => ({ id: uid(), name: f.name, text: await readCsvFile(f) })))
+      const ok = read.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+      if (!ok.length) return
+      add(ok)
       nav('/finanzen/import')
     }
     window.addEventListener('dragenter', enter)

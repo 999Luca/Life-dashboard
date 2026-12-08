@@ -6,6 +6,7 @@ import { KpiCard } from '@/components/widgets/Kpi'
 import { useLife } from '@/store/life'
 import { daysSinceLast, durationMin, isRun, parseHevyCsv, runKm, setCount, volumeKg, weeklyStats, weekStreak, workoutDate } from '@/lib/training'
 import { loadHevyFromSupabase, triggerHevySync } from '@/lib/hevy'
+import { readCsvFile } from '@/store/importQueue'
 import { cx, fmtDayMonth, fmtLongDate, fmtNum, relTime, todayISO } from '@/lib/format'
 
 const PLAN = ['Mo · Lower A', 'Di · Upper A', 'Mi · Hallenkick', 'Do · Lower B', 'Sa · Upper B']
@@ -50,7 +51,14 @@ export default function Training() {
 
   const importCsv = async (f: File | undefined) => {
     if (!f) return
-    const w = parseHevyCsv(await f.text())
+    let text: string
+    try {
+      text = await readCsvFile(f)
+    } catch (e) {
+      setSync('hevy', { lastError: (e as Error).message })
+      return
+    }
+    const w = parseHevyCsv(text)
     if (w.length) {
       setWorkouts(w, 'csv')
       setSync('hevy', { lastSuccess: new Date().toISOString(), lastError: undefined })
@@ -70,7 +78,7 @@ export default function Training() {
           <Button size="sm" onClick={() => fileRef.current?.click()}>
             <Upload size={14} /> Hevy-CSV
           </Button>
-          <input ref={fileRef} type="file" accept=".csv" hidden onChange={(e) => void importCsv(e.target.files?.[0])} />
+          <input ref={fileRef} type="file" hidden onChange={(e) => void importCsv(e.target.files?.[0])} />
           <Button size="sm" variant="primary" onClick={() => void syncNow()} disabled={busy}>
             <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> Jetzt syncen
           </Button>

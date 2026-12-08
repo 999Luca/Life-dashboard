@@ -13,9 +13,22 @@ export default function Import() {
   const { files, add, remove } = useImportQueue()
   const input = useRef<HTMLInputElement>(null)
   const data = useFinance((s) => s.data)!
+  const [err, setErr] = useState<string | null>(null)
   const pick = async (list: FileList | null) => {
-    if (!list) return
-    add(await Promise.all([...list].map(async (f) => ({ id: uid(), name: f.name, text: await readCsvFile(f) }))))
+    if (!list?.length) return
+    setErr(null)
+    const ok: PendingFile[] = []
+    const errors: string[] = []
+    for (const f of [...list]) {
+      try {
+        ok.push({ id: uid(), name: f.name, text: await readCsvFile(f) })
+      } catch (e) {
+        errors.push((e as Error).message)
+      }
+    }
+    if (ok.length) add(ok)
+    if (errors.length) setErr(errors.join(' '))
+    if (input.current) input.current.value = ''
   }
   return (
     <div className="space-y-5">
@@ -31,8 +44,9 @@ export default function Import() {
         <div className="text-muted max-w-md text-sm">
           VR-Banking-App: Umsätze → Export als CSV. ING: Umsätze → Export. Mehrere Dateien auf einmal sind ok – Duplikate erkenne ich automatisch. Keine Bankanbindung, keine Drittanbieter.
         </div>
-        <input ref={input} type="file" accept=".csv,text/csv,.txt" multiple hidden onChange={(e) => void pick(e.target.files)} />
+        <input ref={input} type="file" multiple hidden onChange={(e) => void pick(e.target.files)} />
       </GlassCard>
+      {err && <div className="rounded-2xl bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-200">{err}</div>}
       {files.map((f) => (
         <FileImport key={f.id} file={f} onDone={() => remove(f.id)} />
       ))}

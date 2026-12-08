@@ -128,7 +128,7 @@ export default function FinanceSettings() {
             <Button size="sm" onClick={() => restoreRef.current?.click()}>
               <Upload size={14} /> Sicherung einspielen
             </Button>
-            <input ref={restoreRef} type="file" accept=".json" hidden onChange={(e) => setRestoreFile(e.target.files?.[0] ?? null)} />
+            <input ref={restoreRef} type="file" hidden onChange={(e) => setRestoreFile(e.target.files?.[0] ?? null)} />
           </div>
           {restoreFile && (
             <form
