@@ -1,4 +1,6 @@
 # Glassy – Plan (Schritt 1)
+> **Stand der Umsetzung (08.12.2026):** Das Content-Studio ist gestrichen. Statt einzelner `vault_items` speichert der Tresor alle Finanzdaten als **einen** verschlüsselten Blob (Tabelle `vault`, eine Zeile pro Nutzer). Das ist einfacher und gibt weniger Metadaten preis (keine Anzahl, keine Zeitstempel einzelner Einträge). Die Einrichtung steht in `SETUP.md`.
+
 
 Stand: 08.12.2026 · Status: Entwurf, wartet auf Antworten zu den offenen Fragen (unten)
 

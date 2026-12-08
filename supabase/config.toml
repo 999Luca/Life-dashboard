@@ -1,0 +1,10 @@
+# Nur die Teile, die von der Supabase-CLI für dieses Projekt gebraucht werden.
+# Die Functions prüfen selbst, wer sie aufruft (eingeloggter Nutzer oder Cron-Secret).
+[functions.hevy-sync]
+verify_jwt = false
+
+[functions.calendar-sync]
+verify_jwt = false
+
+[functions.quote]
+verify_jwt = false
