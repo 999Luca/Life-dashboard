@@ -38,7 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [loc.pathname])
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh overflow-x-clip">
       <div className="sky-wrap">
         <div className="sky" />
       </div>

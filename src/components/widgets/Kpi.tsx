@@ -29,8 +29,8 @@ export function KpiCard({
   const up = change?.startsWith('+')
   return (
     <GlassCard delay={delay} className="flex cursor-default flex-col gap-2 p-4 sm:p-5" onClick={onClick} style={onClick ? { cursor: 'pointer' } : undefined}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-muted flex items-center gap-1.5 text-xs font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+        <span className="text-muted flex min-w-0 items-center gap-1.5 text-xs font-medium">
           {icon}
           {label}
         </span>

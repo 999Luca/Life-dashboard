@@ -43,7 +43,7 @@ export default function FinanceSettings() {
               <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${c.color}26`, color: c.color }}>
                 <Icon name={c.icon} size={14} />
               </span>
-              <button className="flex-1 truncate text-left text-sm" onClick={() => setCat(c)}>
+              <button className="min-w-0 flex-1 truncate text-left text-sm" onClick={() => setCat(c)}>
                 {c.name}
               </button>
               <Chip>{KIND_LABEL[c.kind]}</Chip>
