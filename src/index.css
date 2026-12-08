@@ -47,6 +47,10 @@ body,
 #root {
   min-height: 100%;
 }
+html,
+body {
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -59,10 +63,17 @@ body {
 }
 
 /* Atmosphärischer Hintergrund: Abendhimmel, warmes Licht, weich verschwommen */
-.sky {
+/* Hülle schneidet den überstehenden Himmel ab – sonst verbreitert iOS (PWA) das Layout */
+.sky-wrap {
   position: fixed;
-  inset: -10vmax;
+  inset: 0;
+  overflow: hidden;
   z-index: -1;
+  pointer-events: none;
+}
+.sky {
+  position: absolute;
+  inset: -10vmax;
   pointer-events: none;
   filter: blur(60px) saturate(120%);
   background:
@@ -159,7 +170,7 @@ select.field option {
 }
 
 @media print {
-  .sky,
+  .sky-wrap,
   .grain,
   .no-print {
     display: none !important;

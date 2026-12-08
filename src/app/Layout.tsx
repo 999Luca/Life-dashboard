@@ -39,7 +39,9 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh">
-      <div className="sky" />
+      <div className="sky-wrap">
+        <div className="sky" />
+      </div>
       <div className="grain" />
       <header className="no-print sticky top-0 z-30 px-3 pt-[max(env(safe-area-inset-top),0.75rem)] sm:px-6">
         <div className="mx-auto flex max-w-[1440px] items-center gap-3">
